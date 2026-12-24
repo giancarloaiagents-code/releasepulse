@@ -21,6 +21,8 @@ jobs:
 
       - name: Analyze this release
         uses: ./
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           post_comment: "true"
           fail_threshold: "11"
