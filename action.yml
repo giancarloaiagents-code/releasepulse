@@ -33,5 +33,5 @@ outputs:
   changelog:
     description: "Generated Markdown changelog"
 runs:
-  using: "node20"
+  using: "node24"
   main: "action/index.js"

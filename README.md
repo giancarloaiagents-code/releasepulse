@@ -1,8 +1,20 @@
 # ReleasePulse
 
+[![ReleasePulse workflow](https://github.com/giancarloaiagents-code/releasepulse/actions/workflows/releasepulse.yml/badge.svg)](https://github.com/giancarloaiagents-code/releasepulse/actions/workflows/releasepulse.yml)
+[![MIT License](https://img.shields.io/github/license/giancarloaiagents-code/releasepulse)](LICENSE)
+
 **ReleasePulse adds release intelligence to every pull request.** It compares GitHub refs, generates a conventional-commit changelog, and scores release risk from 0–10.
 
-> Run it as a GitHub Action. No separate website or server is required.
+Run it directly in GitHub Actions. No hosted website, server, or third-party account is required.
+
+## What it does
+
+- Builds a Markdown changelog grouped by conventional commit type.
+- Scores release risk using change size, breaking-change markers, test-file coverage, and diff volume.
+- Posts a report on pull requests and adds a detailed Actions run summary.
+- Exposes `risk_score`, `risk_level`, and `changelog` as workflow outputs.
+
+The risk score is a transparent heuristic, not a guarantee of release safety.
 
 ## GitHub Action
 
@@ -26,6 +38,8 @@ jobs:
     steps:
       - name: Generate release report
         uses: giancarloaiagents-code/releasepulse@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           post_comment: "true"
           fail_threshold: "8"
@@ -50,19 +64,14 @@ The action posts a Markdown report to pull requests and writes a detailed report
 - `risk_level`: `Low`, `Medium`, or `High`
 - `changelog`: Markdown changelog
 
-## Install on GitHub
+## Find and support ReleasePulse
 
-1. Create a release from the `v1` tag.
-2. Open the repository's Marketplace publication page.
-3. Select **GitHub Actions** and complete the listing.
-4. Enable GitHub Sponsors for direct supporter payments.
+ReleasePulse is open-source and free to use. GitHub Marketplace listings for Actions do not charge users or provide per-install revenue. A Marketplace listing can improve discovery; publishing it requires the repository owner to accept GitHub's Marketplace terms and complete the release flow.
 
-GitHub currently has no native paywall for an arbitrary GitHub Action. The supported direct-on-GitHub sales path is a public Action plus GitHub Sponsors or a separately licensed hosted service.
+GitHub Sponsors can accept voluntary support only after the account owner activates Sponsors and configures a public profile and tiers. Sponsors is not currently enabled for this account, so there is no active payment or support link yet. The repository's funding configuration is prepared for activation.
 
-## Local preview
+Questions, bugs, and feature ideas are welcome in [GitHub Discussions](https://github.com/giancarloaiagents-code/releasepulse/discussions).
 
-```bash
-npm start
-```
+## Development
 
-Open `http://127.0.0.1:3000`.
+The Action uses only Node.js built-ins and requires no dependency installation. Run `npm run check` to check JavaScript syntax.

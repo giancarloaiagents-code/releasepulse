@@ -1,0 +1,39 @@
+name: Bug report
+description: Report a problem using the ReleasePulse GitHub Action.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include tokens, secrets, or private repository contents.
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What did you expect ReleasePulse to do?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What happened instead? Include sanitized error text if available.
+    validations:
+      required: true
+  - type: input
+    id: action_version
+    attributes:
+      label: Action version
+      placeholder: v1
+    validations:
+      required: true
+  - type: textarea
+    id: workflow
+    attributes:
+      label: Relevant workflow configuration
+      description: Remove secrets and private information before sharing.
+      render: yaml
+    validations:
+      required: false
