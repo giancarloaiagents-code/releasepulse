@@ -16,6 +16,9 @@ jobs:
   analyze:
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
       - name: Analyze this release
         uses: ./
         with:
