@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Turn GitHub releases into changelogs and risk reports." />
+    <title>ReleasePulse</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main>
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="brand" href="/" aria-label="ReleasePulse home">
+          <span class="brand-mark">R</span>
+          <span>ReleasePulse</span>
+        </a>
+        <a class="nav-action" href="#analyze">Analyze release</a>
+      </nav>
+
+      <section class="hero">
+        <div>
+          <p class="eyebrow">GitHub release intelligence</p>
+          <h1>Ship with confidence.<br /><span>Know what changed.</span></h1>
+          <p class="hero-copy">
+            Compare two GitHub refs to generate a clean changelog and an actionable release-risk report in seconds.
+          </p>
+          <div class="proof">
+            <span><strong>AI-ready</strong> changelogs</span>
+            <span><strong>10-point</strong> risk score</span>
+            <span><strong>Zero setup</strong> to start</span>
+          </div>
+        </div>
+        <div class="score-card" aria-label="Example release report">
+          <div class="score-card-head">
+            <span>Release report</span>
+            <span class="status-pill">Medium risk</span>
+          </div>
+          <div class="score-row">
+            <div class="score-ring">6<span>/10</span></div>
+            <div>
+              <strong>Review recommended</strong>
+              <p>2 test files absent</p>
+            </div>
+          </div>
+          <div class="mini-chart" aria-hidden="true">
+            <span style="height: 34%"></span>
+            <span style="height: 48%"></span>
+            <span style="height: 42%"></span>
+            <span style="height: 68%"></span>
+            <span style="height: 58%"></span>
+            <span style="height: 82%"></span>
+            <span style="height: 74%"></span>
+          </div>
+        </div>
+      </section>
+
+      <section id="analyze" class="analyzer">
+        <div class="analyzer-heading">
+          <div>
+            <p class="eyebrow">Live GitHub analysis</p>
+            <h2>Analyze a release</h2>
+          </div>
+          <span class="api-status"><i></i> API ready</span>
+        </div>
+
+        <form id="release-form">
+          <div class="field field-wide">
+            <label for="repo">Repository</label>
+            <input id="repo" name="repo" placeholder="owner/repository" required />
+          </div>
+          <div class="field">
+            <label for="base">Base ref</label>
+            <input id="base" name="base" placeholder="main" required />
+          </div>
+          <div class="field">
+            <label for="head">Head ref</label>
+            <input id="head" name="head" placeholder="release/v1" required />
+          </div>
+          <div class="field field-wide">
+            <label for="token">GitHub token <span>optional for private repos</span></label>
+            <input id="token" name="token" type="password" placeholder="github_pat_..." autocomplete="off" />
+          </div>
+          <button id="submit-button" type="submit">Generate report</button>
+        </form>
+
+        <div id="error" class="error" role="alert" hidden></div>
+        <section id="results" class="results" aria-live="polite" hidden>
+          <div class="metrics">
+            <article>
+              <span>Commits</span>
+              <strong id="commit-count">0</strong>
+            </article>
+            <article>
+              <span>Files changed</span>
+              <strong id="file-count">0</strong>
+            </article>
+            <article>
+              <span>Lines changed</span>
+              <strong id="line-count">0</strong>
+            </article>
+            <article>
+              <span>Risk</span>
+              <strong id="risk-level">Low</strong>
+            </article>
+          </div>
+          <div class="report-grid">
+            <article class="report-card">
+              <div class="card-heading">
+                <h3>Changelog</h3>
+                <button id="copy-button" type="button">Copy Markdown</button>
+              </div>
+              <pre id="changelog"></pre>
+            </article>
+            <article class="report-card">
+              <h3>Risk signals</h3>
+              <ul id="risk-reasons"></ul>
+            </article>
+          </div>
+        </section>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

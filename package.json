@@ -1,0 +1,15 @@
+{
+  "name": "releasepulse",
+  "version": "0.1.0",
+  "private": true,
+  "description": "GitHub release risk and changelog assistant",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "check": "node --check server.js && node --check action/index.js && node --check public/app.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

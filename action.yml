@@ -1,0 +1,37 @@
+name: "ReleasePulse"
+description: "Generate changelogs and release-risk reports directly in GitHub Actions"
+author: "giancarloaiagents-code"
+branding:
+  icon: "zap"
+  color: "green"
+inputs:
+  base:
+    description: "Base branch, tag, or commit SHA"
+    required: false
+  head:
+    description: "Head branch, tag, or commit SHA"
+    required: false
+  repo:
+    description: "Repository in owner/name format"
+    required: false
+  token:
+    description: "GitHub token used to compare refs and comment on pull requests"
+    required: false
+  post_comment:
+    description: "Post the report as a pull request comment"
+    required: false
+    default: "true"
+  fail_threshold:
+    description: "Fail the job at or above this 10-point risk score; use 11 to disable"
+    required: false
+    default: "11"
+outputs:
+  risk_score:
+    description: "Release risk score from 0 to 10"
+  risk_level:
+    description: "Release risk level"
+  changelog:
+    description: "Generated Markdown changelog"
+runs:
+  using: "node20"
+  main: "action/index.js"
